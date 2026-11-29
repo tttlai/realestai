@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  Source for the logo files in marketing/logo/. The bulb is redrawn from website/public/app-icon.png.
+  Variants (add to the URL): ?icon  ?dark  ?light  ?mark (bulb only, transparent)
+  Render with Edge headless at --force-device-scale-factor=2; transparent ones also need
+  --default-background-color=00000000.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,700&display=block" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { background: transparent; }
+      body { display: none; }
+      body.icon, body.mark { display: block; width: 1024px; height: 1024px; }
+      body.icon { background: #0a192f; }
+      body.dark, body.light { display: flex; align-items: center; gap: 56px; width: 1200px; height: 360px; padding-left: 126px; }
+      body.dark { background: #0a192f; }
+      .lockup svg { width: 220px; height: 220px; flex: none; }
+      .word { font: 700 132px/1 "Anek Latin"; font-stretch: 94%; letter-spacing: 0.06em; padding-top: 10px; }
+      .dark .word { color: #f4f8ff; }
+      .light .word { color: #0a192f; }
+    </style>
+  </head>
+  <body>
+    <svg id="bulb" viewBox="0 0 1024 1024" width="1024" height="1024" aria-label="Realest AI">
+      <defs>
+        <radialGradient id="glass" cx="512" cy="430" r="230" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1f5257" />
+          <stop offset="0.65" stop-color="#16364a" />
+          <stop offset="1" stop-color="#12273d" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="dot">
+          <stop offset="0" stop-color="#64ffda" />
+          <stop offset="0.5" stop-color="#64ffda" />
+          <stop offset="0.75" stop-color="#64ffda" stop-opacity="0.45" />
+          <stop offset="1" stop-color="#64ffda" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <path class="glass" d="M392 700 335 578A230 230 0 1 1 689 578L632 700Z" fill="url(#glass)" />
+      <circle class="dot" cx="512" cy="398" r="96" fill="url(#dot)" />
+      <g fill="none" stroke="#64ffda" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M392 700 335 578A230 230 0 1 1 689 578L632 700" />
+        <path d="M420 770H604M460 850H564" />
+      </g>
+    </svg>
+    <script>
+      const v = location.search.slice(1) || "icon";
+      const svg = document.getElementById("bulb");
+      document.body.className = v;
+      if (v === "dark" || v === "light") {
+        document.body.classList.add("lockup");
+        // On white the dark glass would look like a smudge, so the light logo keeps the outline only.
+        if (v === "light") svg.querySelectorAll(".glass").forEach((el) => el.remove());
+        const word = document.createElement("span");
+        word.className = "word";
+        word.textContent = "REALEST AI";
+        document.body.append(word);
+        svg.setAttribute("viewBox", "250 150 524 760");
+        if (v === "light") svg.querySelectorAll("[stroke='#64ffda']").forEach((el) => el.setAttribute("stroke", "#0b6656"));
+        if (v === "light") {
+          const dot = svg.querySelector(".dot");
+          dot.setAttribute("fill", "#0b6656");
+          dot.setAttribute("r", "54");
+        }
+      }
+      if (v === "mark") svg.querySelectorAll(".glass").forEach((el) => el.remove());
+    </script>
+  </body>
+</html>
