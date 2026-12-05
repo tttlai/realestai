@@ -1,8 +1,6 @@
-// Saves an enquiry to the `enquiries` table in Supabase (website/supabase/enquiries.sql).
-// The publishable (anon) key is meant to be public: the table's policy lets it add rows only,
-// never read them. NEVER put the secret / service_role key here.
-const SUPABASE_URL = ''; // e.g. https://abcdefgh.supabase.co
-const SUPABASE_KEY = ''; // Settings → API Keys → publishable key (or the legacy anon key)
+// Emails each enquiry to us through Web3Forms (web3forms.com). The access key only lets the
+// form send to the inbox it was created for, so it is safe to publish.
+const WEB3FORMS_KEY = ''; // from web3forms.com: enter the inbox, the key arrives by email
 
 const CONTACT_EMAIL = 'realassisthq@gmail.com';
 const MIN_SECONDS = 3; // faster than this is a bot
@@ -91,37 +89,43 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  if (!SUPABASE_URL || !SUPABASE_KEY) {
+  if (!WEB3FORMS_KEY) {
     showError("Sorry, this form isn't switched on yet.", true);
     return;
   }
 
-  const optional = (key) => String(data.get(key) || '').trim() || null;
-  const row = {
-    name,
-    phone,
-    email: optional('email'),
-    business: optional('business'),
-    interests: data.getAll('interests').map(String),
-    message: optional('message'),
-    source: source(),
-    page: (location.pathname + location.search).slice(0, 300),
+  const optional = (key) => String(data.get(key) || '').trim();
+  const interests = [...form.querySelectorAll('input[name="interests"]:checked')]
+    .map((box) => box.nextElementSibling.textContent)
+    .join(', ');
+  const email = optional('email');
+  // Field names are the labels in the email.
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: `New enquiry from ${name} (${source()})`,
+    from_name: 'Realest AI website',
+    ...(email && { replyto: email }),
+    Name: name,
+    WhatsApp: `+${phone} · https://wa.me/${phone}`,
+    Email: email || '-',
+    Business: optional('business') || '-',
+    'Interested in': interests || '-',
+    Message: optional('message') || '-',
+    'Came from': source(),
+    Page: location.pathname + location.search,
   };
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   button.textContent = 'Sending…';
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/enquiries`, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: {
-        apikey: SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify(row),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
     showThanks();
   } catch {
     showError("Sorry, we couldn't send that. Please try again in a minute.", true);

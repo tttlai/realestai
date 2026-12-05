@@ -8,27 +8,25 @@ static legal pages.
 | `src/` | The React homepage |
 | `public/` | Copied as-is into the build: `CNAME`, `app-icon.png`, `brokers/` (the page for property brokers), `privacy/`, `data-deletion/`, `legal.css` |
 | `public/enquire/` | The enquiry form at [realestai.in/enquire/](https://realestai.in/enquire/), for Instagram and other links (see below) |
-| `supabase/enquiries.sql` | The table the enquiry form saves to |
 | `dist/` | Local build output (not committed) |
 
 ## Enquiry form
 
-`/enquire/` is a standalone page (like `/brokers/`) that saves each enquiry straight to an
-`enquiries` table in Supabase. There's no server of its own.
+`/enquire/` is a standalone page (like `/brokers/`) that emails each enquiry to us through
+[Web3Forms](https://web3forms.com) (free up to 250 a month). There's no server or database.
 
 **Switching it on (once):**
 
-1. In the Supabase SQL Editor, run `supabase/enquiries.sql`. It creates the table and lets the
-   form's public key add rows but never read them.
-2. In Supabase **Settings → API Keys**, copy the project URL and the **publishable** key (or the
-   legacy `anon` key). Never use the secret / `service_role` key: it would be public.
-3. Put both in `SUPABASE_URL` and `SUPABASE_KEY` at the top of `public/enquire/enquire.js` and
-   push to `main`. Until then, the form shows an error with the contact email.
+1. On [web3forms.com](https://web3forms.com), enter the inbox enquiries should go to. The access
+   key arrives in that inbox.
+2. Put the key in `WEB3FORMS_KEY` at the top of `public/enquire/enquire.js` and push to `main`.
+   The key can only send to that one inbox, so it's safe in public code. Until it's set, the
+   form shows an error with the contact email.
 
-**Reading enquiries:** Supabase **Table Editor → enquiries**, newest first. Use `status`
-(`new` / `contacted` / `won` / `lost`) and `notes` to track them. `source` says where the
-person came from: the link's `utm_source`, otherwise `instagram` or `facebook` when the page
-was opened inside those apps.
+**The emails:** the subject is `New enquiry from <name> (<where they came from>)`. The body has
+a `wa.me` link that opens a WhatsApp chat with them, and if they gave an email, **Reply** goes
+to them. "Came from" is the link's `utm_source`, otherwise `instagram` or `facebook` when the
+page was opened inside those apps.
 
 **Links to share:**
 
