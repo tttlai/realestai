@@ -1,6 +1,6 @@
 // Emails each enquiry to us through Web3Forms (web3forms.com). The access key only lets the
 // form send to the inbox it was created for, so it is safe to publish.
-const WEB3FORMS_KEY = ''; // from web3forms.com: enter the inbox, the key arrives by email
+const WEB3FORMS_KEY = '5ddd2a67-265b-46d4-951c-547761033903'; // from web3forms.com: enter the inbox, the key arrives by email
 
 const CONTACT_EMAIL = 'realassisthq@gmail.com';
 const MIN_SECONDS = 3; // faster than this is a bot
