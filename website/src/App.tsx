@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronRight, Menu, X, Lightbulb } from 'lucide-react';
 import Lamp from './Lamp';
+import EnquiryForm from './EnquiryForm';
 
 const consultationLink = 'https://cal.com/trishal-suvarna-zo4ibc/30min';
 const newTab = { target: '_blank', rel: 'noopener noreferrer' };
@@ -204,17 +205,24 @@ function App() {
         </section>
 
         <section id="contact" className="section bg-mint">
-          <div className="wrap grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-end md:gap-20">
-            <h2 className="text-[clamp(2.5rem,1.5rem+4.4vw,5rem)] leading-none">Ready to Transform Your Business?</h2>
+          <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <div>
-              <p className="max-w-[40ch] text-xl">
+              <h2 className="text-[clamp(2.5rem,1.5rem+4.4vw,5rem)] leading-none">Ready to Transform Your Business?</h2>
+              <p className="mt-6 max-w-[40ch] text-xl">
                 Join the hundreds of businesses already leveraging our AI solutions to stay ahead of the competition.
               </p>
-              <a href={consultationLink} {...newTab} className="button mt-7 bg-night text-snow">
-                Schedule a Demo
-                <ArrowRight aria-hidden="true" />
-              </a>
+              <p className="mt-4 max-w-[40ch] text-xl">
+                Tell us what you want to automate and we'll reply on WhatsApp or email within one working day.
+              </p>
+              <p className="mt-7 text-xl">
+                Prefer to talk?{' '}
+                <a href={consultationLink} {...newTab} className="inline-flex items-center gap-1 font-bold underline underline-offset-4">
+                  Schedule a demo
+                  <ArrowUpRight className="arrow" aria-hidden="true" />
+                </a>
+              </p>
             </div>
+            <EnquiryForm />
           </div>
         </section>
       </main>
