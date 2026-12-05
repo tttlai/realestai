@@ -1,0 +1,286 @@
+/* The enquiry form: same palette and fonts as the homepage and /brokers/. Mobile first, since
+   most visitors arrive from Instagram's in-app browser. */
+:root {
+  --night: #0a192f;
+  --night-text: #d5e0f5;
+  --mint: #64ffda;
+  --mint-soft: #c9f5e8;
+  --day: #eef4f1;
+  --day-line: #b9ccc5;
+  --ink: #0b2033;
+  --ink-soft: #3c5263;
+  --teal: #0b6656;
+  --dawn: #f3bd62;
+  --danger: #a8261b;
+  --display: "Anek Latin", "Trebuchet MS", sans-serif;
+  --text: "Mukta", "Nirmala UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--day);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--text);
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-stretch: 94%;
+  font-weight: 700;
+  line-height: 1.06;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dawn);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(640px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.night {
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 18px;
+}
+
+.brand {
+  color: #f4f8ff;
+  font: 700 1.1rem var(--display);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.top-link {
+  padding-block: 10px;
+}
+
+/* The form card overlaps the bottom of the dark band. */
+.intro {
+  padding: 28px 0 96px;
+}
+
+.intro h1 {
+  color: #f4f8ff;
+  font-size: clamp(2.3rem, 1.6rem + 3.4vw, 3.6rem);
+}
+
+.intro em {
+  color: var(--mint);
+  font-style: normal;
+}
+
+.intro p {
+  margin-top: 16px;
+  max-width: 44ch;
+}
+
+.card {
+  margin-top: -64px;
+  padding: 24px 20px 28px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(10 25 47 / 0.12);
+}
+
+@media (min-width: 560px) {
+  .card {
+    padding: 40px;
+  }
+}
+
+.field {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+label,
+legend {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.optional {
+  margin-left: 4px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--day-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  /* 16px or more stops iOS zooming into the field. */
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(11 102 86 / 0.18);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.hint {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips label {
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.chips input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chips span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1.5px solid var(--day-line);
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.chips input:checked + span {
+  border-color: var(--teal);
+  background: var(--mint-soft);
+  font-weight: 700;
+}
+
+.chips input:focus-visible + span {
+  outline: 3px solid var(--dawn);
+  outline-offset: 2px;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.error {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fbe9e7;
+  color: var(--danger);
+}
+
+.button {
+  display: inline-block;
+  width: 100%;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--night);
+  color: #f4f8ff;
+  font: 700 1.15rem var(--text);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.fine {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.thanks h2 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+}
+
+.thanks p {
+  margin: 12px 0 24px;
+}
+
+.thanks .button {
+  background: var(--mint);
+  color: var(--night);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 40px 48px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+footer a {
+  padding-block: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
