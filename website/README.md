@@ -5,23 +5,22 @@ static legal pages.
 
 | Path | What it is |
 |---|---|
-| `src/` | The React homepage |
+| `src/` | The React homepage, and `enquiry.ts`, which sends both enquiry forms |
+| `enquire/` | The enquiry form at [realestai.in/enquire/](https://realestai.in/enquire/), for Instagram and other links (see below). No React, so it loads fast |
 | `public/` | Copied as-is into the build: `CNAME`, `app-icon.png`, `brokers/` (the page for property brokers), `privacy/`, `data-deletion/`, `legal.css` |
-| `public/enquire/` | The enquiry form at [realestai.in/enquire/](https://realestai.in/enquire/), for Instagram and other links (see below) |
 | `dist/` | Local build output (not committed) |
 
 ## Enquiry form
 
-`/enquire/` is a standalone page (like `/brokers/`) that emails each enquiry to us through
-[Web3Forms](https://web3forms.com) (free up to 250 a month). There's no server or database.
+The same form is on the homepage (`#contact`, `src/EnquiryForm.tsx`) and on its own at
+`/enquire/` (`enquire/`, for links from Instagram). Both send with `src/enquiry.ts`, which emails
+each enquiry to us through [Web3Forms](https://web3forms.com) (free up to 250 a month). There's
+no server or database.
 
-**Switching it on (once):**
-
-1. On [web3forms.com](https://web3forms.com), enter the inbox enquiries should go to. The access
-   key arrives in that inbox.
-2. Put the key in `WEB3FORMS_KEY` at the top of `public/enquire/enquire.js` and push to `main`.
-   The key can only send to that one inbox, so it's safe in public code. Until it's set, the
-   form shows an error with the contact email.
+The Web3Forms access key is `WEB3FORMS_KEY` in `src/enquiry.ts`. It can only send to the inbox it
+was created for, so it's safe in public code. For a different inbox, get a key on
+web3forms.com and replace it there. The list of services people can pick is
+`INTERESTS` in the same file.
 
 **The emails:** the subject is `New enquiry from <name> (<where they came from>)`. The body has
 a `wa.me` link that opens a WhatsApp chat with them, and if they gave an email, **Reply** goes
